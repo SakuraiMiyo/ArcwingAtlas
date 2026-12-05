@@ -17,3 +17,18 @@ function(routing_target target)
     target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
   endif()
 endfunction()
+
+add_library(flight_routing STATIC
+  src/core/network.cpp
+)
+add_library(flight::routing ALIAS flight_routing)
+set_target_properties(flight_routing PROPERTIES EXPORT_NAME routing)
+target_include_directories(flight_routing PUBLIC
+  "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
+)
+routing_target(flight_routing)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
