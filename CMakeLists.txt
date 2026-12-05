@@ -20,6 +20,7 @@ endfunction()
 
 add_library(flight_routing STATIC
   src/core/network.cpp
+  src/core/reachability.cpp
 )
 add_library(flight::routing ALIAS flight_routing)
 set_target_properties(flight_routing PROPERTIES EXPORT_NAME routing)
