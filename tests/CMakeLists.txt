@@ -7,3 +7,4 @@ endfunction()
 
 routing_test(network)
 routing_test(planner)
+routing_test(enumeration)
