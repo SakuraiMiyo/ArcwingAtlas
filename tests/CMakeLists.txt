@@ -6,3 +6,5 @@ function(routing_test name)
 endfunction()
 
 routing_test(network)
+routing_test(planner)
+routing_test(enumeration)
