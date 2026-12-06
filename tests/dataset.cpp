@@ -31,11 +31,13 @@ int main() {
     check(graph.airports().size() == 3 && graph.flight_count() == 1);
     check(reachable(graph, "PEK", "SHA") && !reachable(graph, "CAN", "SHA"));
     reject("# nothing\n", "no airports");
-    reject("F1 PEK SHA 10 3\nF1 NKG SHA 1000 90", "line 2:");
+    reject("F1 PEK SHA 10 3\nF1 NKG SHA 1000 90", "line 2: duplicate or invalid flight id");
     reject("F2 PEK SHA 10\nF3 SHA PEK 20 30", "line 1:");
     reject("F1 PEK SHA 10+3", "line 1:");
     reject("F1 PEK SHA 1 1 extra", "line 1:");
-    reject("F2 PEK PEK 1 1", "line 1:");
+    reject("F2 PEK PEK 1 1", "line 1: origin and destination must differ");
+    reject("F2 PEK SHA 0 1", "line 1: km and minutes must be positive");
+    reject("F2 PEK SHA 1 -2", "line 1: km and minutes must be positive");
     reject("F2 PEK SHA 1 2147483648", "line 1:");
     reject("@airport XYZ\n@airport XYZ", "line 2:");
     reject("@airport 000", "line 1:");

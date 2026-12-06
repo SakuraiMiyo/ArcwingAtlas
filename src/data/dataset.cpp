@@ -37,8 +37,12 @@ Network read_network(std::istream& input) {
             if (!result.contains(code) && !result.add_airport(code))
                 throw fail("invalid airport code");
         }
+        if (f.from == f.to)
+            throw fail("origin and destination must differ");
+        if (f.km <= 0 || f.minutes <= 0)
+            throw fail("km and minutes must be positive");
         if (!result.add_flight(std::move(f)))
-            throw fail("duplicate id or invalid flight");
+            throw fail("duplicate or invalid flight id");
     }
     if (input.bad() || !input.eof())
         throw std::runtime_error("network read failed");
