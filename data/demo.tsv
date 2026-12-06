@@ -1,0 +1,6 @@
+# Fictional data. id  from  to  km  minutes
+F01	PEK	TNA	400	40
+F02	TNA	NKG	600	40
+F03	PEK	NKG	900	100
+F04	NKG	SHA	300	50
+F05	PEK	SHA	1100	180

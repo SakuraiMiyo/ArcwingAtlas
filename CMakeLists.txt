@@ -30,6 +30,18 @@ target_include_directories(flight_routing PUBLIC
 )
 routing_target(flight_routing)
 
+# Embed the fixed sample so the executable works from any directory.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/demo.tsv)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/data/demo.tsv" sample_rows)
+configure_file(src/data/demo.hpp.in generated/demo.hpp @ONLY)
+
+add_library(flight_datasets STATIC src/data/dataset.cpp)
+add_library(flight::datasets ALIAS flight_datasets)
+set_target_properties(flight_datasets PROPERTIES EXPORT_NAME datasets)
+target_include_directories(flight_datasets PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+target_link_libraries(flight_datasets PUBLIC flight::routing)
+routing_target(flight_datasets)
+
 if(BUILD_TESTING)
   add_subdirectory(tests)
 endif()
