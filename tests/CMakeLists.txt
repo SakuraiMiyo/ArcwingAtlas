@@ -9,3 +9,9 @@ routing_test(network)
 routing_test(planner)
 routing_test(enumeration)
 routing_test(dataset flight::datasets)
+if(FLIGHT_ROUTING_BUILD_CLI)
+  add_test(NAME routing.cli COMMAND "${CMAKE_COMMAND}"
+    "-DCLI=$<TARGET_FILE:flight_cli>"
+    "-DDATA=${CMAKE_CURRENT_SOURCE_DIR}/../data/demo.tsv"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/cli.cmake")
+endif()

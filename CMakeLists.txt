@@ -43,6 +43,14 @@ target_include_directories(flight_datasets PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/
 target_link_libraries(flight_datasets PUBLIC flight::routing)
 routing_target(flight_datasets)
 
+option(FLIGHT_ROUTING_BUILD_CLI "Build the FlightRouting command line" ON)
+if(FLIGHT_ROUTING_BUILD_CLI)
+  add_executable(flight_cli src/cli/main.cpp src/cli/session.cpp src/cli/display.cpp)
+  target_link_libraries(flight_cli PRIVATE flight::datasets)
+  set_target_properties(flight_cli PROPERTIES OUTPUT_NAME flight)
+  routing_target(flight_cli)
+endif()
+
 if(BUILD_TESTING)
   add_subdirectory(tests)
 endif()

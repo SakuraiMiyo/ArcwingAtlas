@@ -1,0 +1,23 @@
+adj
+matrix time
+matrix km
+bfs PEK SHA
+reach SHA PEK
+plan PEK SHA 0 time
+plan PEK SHA 1 time
+trace PEK SHA 2 time
+plan PEK SHA 2 km
+via PEK SHA 1 time TNA
+via PEK SHA 2 time TNA
+recommend PEK SHA 1 km
+airport+ CAN
+flight+ F06 PEK CAN 1900 180
+reach PEK CAN
+flight- F06
+airport- CAN
+airport- NKG
+reach PEK SHA
+flight- F05
+reach PEK SHA
+reset
+quit
