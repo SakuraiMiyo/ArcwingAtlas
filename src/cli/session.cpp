@@ -53,6 +53,10 @@ bool query(const routing::Network& graph, const Words& w, bool batch, std::ostre
     using namespace routing;
     const auto& verb = w.front();
     if (w.size() == 3 && (verb == "reach" || verb == "bfs")) {
+        if (!batch && (!graph.contains(w[1]) || !graph.contains(w[2]))) {
+            out << "Unknown airport. Check list.\n";
+            return true;
+        }
         VisitObserver visit;
         if (verb == "bfs") {
             visit = [&](Visit event, const std::string& code, const std::string& id) {

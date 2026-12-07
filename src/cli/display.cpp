@@ -99,6 +99,6 @@ void show_route(std::ostream& out, const routing::Result& result, bool batch) {
         out << '\n';
     }
     out << "Total " << trip.km() << " km, " << trip.minutes() << " min, " << trip.transfers()
-        << " stops\n";
+        << (!batch && trip.transfers() == 1 ? " stop\n" : " stops\n");
 }
 } // namespace flight::cli

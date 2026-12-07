@@ -128,3 +128,8 @@ END
 if(NOT answer STREQUAL expected)
   message(FATAL_ERROR "Adjacency and weight views disagree:\n${answer}")
 endif()
+
+invoke("plan PEK SHA 1 time\nreach XXX SHA\nbfs PEK XYZ\nreach SHA PEK\nquit\n")
+if(NOT answer MATCHES "150 min, 1 stop\n> Unknown airport. Check list.\n> Unknown airport. Check list.\n> NO\n")
+  message(FATAL_ERROR "Interactive diagnostics missing:\n${answer}")
+endif()
