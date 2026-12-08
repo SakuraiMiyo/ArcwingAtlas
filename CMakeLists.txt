@@ -54,3 +54,20 @@ endif()
 if(BUILD_TESTING)
   add_subdirectory(tests)
 endif()
+
+if(PROJECT_IS_TOP_LEVEL)
+  include(CMakePackageConfigHelpers)
+  set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/FlightRouting")
+  install(DIRECTORY include/ DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+  if(FLIGHT_ROUTING_BUILD_CLI)
+    install(TARGETS flight_cli RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+  endif()
+  install(TARGETS flight_routing flight_datasets EXPORT FlightRoutingTargets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+  install(EXPORT FlightRoutingTargets FILE FlightRoutingConfig.cmake
+    NAMESPACE flight:: DESTINATION "${package_dir}")
+  write_basic_package_version_file(FlightRoutingConfigVersion.cmake
+    VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
+  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/FlightRoutingConfigVersion.cmake"
+    DESTINATION "${package_dir}")
+endif()
