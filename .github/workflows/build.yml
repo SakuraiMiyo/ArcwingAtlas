@@ -25,3 +25,9 @@ jobs:
         run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
       - name: Check installation
         run: cmake --install build --config Release --prefix build/install
+      - name: Configure external consumer
+        run: cmake -S tests/consumer -B build/consumer -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/build/install"
+      - name: Build without inheriting private compiler flags
+        run: cmake --build build/consumer --config Release
+      - name: Verify installed library
+        run: ctest --test-dir build/consumer -C Release --output-on-failure --no-tests=error
