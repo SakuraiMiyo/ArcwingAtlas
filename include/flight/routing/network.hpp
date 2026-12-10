@@ -30,7 +30,7 @@ class Network {
     [[nodiscard]] std::size_t flight_count() const noexcept { return flights_.size(); }
 
     // Borrowed views are for queries only. Unknown keys throw std::out_of_range.
-    // 每个顶点有一条出边链。结点保存航班编号，平行航班各占一个结点。
+    // Keep one node per outbound flight, including parallel flights.
     using Outgoing = std::list<std::string>;
     [[nodiscard]] const Outgoing& outgoing(const std::string& code) const;
     [[nodiscard]] const Flight& flight(const std::string& id) const;
