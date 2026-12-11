@@ -1,0 +1,16 @@
+list
+adj
+matrix km
+bfs HFE SYX
+plan HFE SYX 0 time
+plan HFE SYX 1 time
+plan HFE SYX 1 km
+recommend HFE SYX 1 km
+via HFE SYX 1 time CAN
+trace HFE SYX 1 time
+flight- HF101
+plan HFE SYX 1 km
+airport- CAN
+plan HFE SYX 1 km
+reset
+quit

@@ -34,6 +34,8 @@ routing_target(flight_routing)
 # Embed the fixed sample so the executable works from any directory.
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/demo.tsv)
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/data/demo.tsv" sample_rows)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/hefei.tsv)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/data/hefei.tsv" hefei_rows)
 configure_file(src/data/demo.hpp.in generated/demo.hpp @ONLY)
 
 add_library(flight_datasets STATIC src/data/dataset.cpp)
