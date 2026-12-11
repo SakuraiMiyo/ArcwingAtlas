@@ -51,6 +51,11 @@ Network read_network(std::istream& input) {
     return result;
 }
 
+Network hefei_network() {
+    std::istringstream rows(detail::hefei);
+    return read_network(rows);
+}
+
 Network sample_network() {
     std::istringstream rows(detail::sample);
     return read_network(rows);

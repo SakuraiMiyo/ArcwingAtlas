@@ -1,4 +1,5 @@
 #pragma once
 namespace flight::routing::detail {
 inline constexpr char sample[] = R"DATA(@sample_rows@)DATA";
+inline constexpr char hefei[] = R"DATA(@hefei_rows@)DATA";
 }

@@ -133,3 +133,8 @@ invoke("plan PEK SHA 1 time\nreach XXX SHA\nbfs PEK XYZ\nreach SHA PEK\nquit\n")
 if(NOT answer MATCHES "150 min, 1 stop\n> Unknown airport. Check list.\n> Unknown airport. Check list.\n> NO\n")
   message(FATAL_ERROR "Interactive diagnostics missing:\n${answer}")
 endif()
+
+invoke("plan HFE SYX 0 time\nplan HFE SYX 1 time\nrecommend HFE SYX 1 km\nquit\n" --hefei --batch)
+if(NOT answer MATCHES "1700 km, 185 min" OR NOT answer MATCHES "1751 km, 167 min" OR NOT answer MATCHES "1717 km, 179 min")
+  message(FATAL_ERROR "Hefei sample failed")
+endif()
