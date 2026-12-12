@@ -20,6 +20,7 @@ endfunction()
 
 add_library(flight_routing STATIC
   src/core/network.cpp
+  src/core/geodesy.cpp
   src/core/reachability.cpp
   src/core/planner.cpp
 )

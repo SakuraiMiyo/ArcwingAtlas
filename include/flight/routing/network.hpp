@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <functional>
 #include <list>
 #include <string>
 #include <unordered_map>
@@ -16,6 +17,8 @@ struct Flight {
     int km{};
     int minutes{};
 };
+
+using EdgeFilter = std::function<bool(const Flight&)>;
 
 class Network {
   public:

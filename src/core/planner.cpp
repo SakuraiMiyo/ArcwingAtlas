@@ -43,7 +43,8 @@ Itinerary reconstruct(const std::vector<Layer>& layers, int depth, std::string a
 }
 } // namespace
 
-Result plan(const Network& graph, const Query& q, const RelaxObserver& observe) {
+Result plan(const Network& graph, const Query& q, const RelaxObserver& observe,
+            const EdgeFilter& allow) {
     if (!valid(q))
         return RouteError::invalid_query;
     if (!graph.contains(q.from) || !graph.contains(q.to) ||
@@ -69,7 +70,7 @@ Result plan(const Network& graph, const Query& q, const RelaxObserver& observe) 
                     continue;
                 for (const auto& id : graph.outgoing(at)) {
                     const auto& f = graph.flight(id);
-                    if (f.to == q.from)
+                    if (f.to == q.from || (allow && !allow(f)))
                         continue;
                     const auto cost = prefix.cost + (q.metric == Metric::time ? f.minutes : f.km);
                     const bool next_met = met || f.to == q.via;

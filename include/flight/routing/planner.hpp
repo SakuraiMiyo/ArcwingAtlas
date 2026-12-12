@@ -35,6 +35,6 @@ using Result = std::variant<Itinerary, RouteError>;
 using RelaxObserver = std::function<void(int layer, const Flight&, std::int64_t cost, bool met)>;
 
 [[nodiscard]] Result plan(const Network& graph, const Query& query,
-                          const RelaxObserver& observe = {});
+                          const RelaxObserver& observe = {}, const EdgeFilter& allow = {});
 
 } // namespace flight::routing
