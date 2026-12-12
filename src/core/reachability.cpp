@@ -6,7 +6,7 @@
 namespace flight::routing {
 
 bool reachable(const Network& graph, const std::string& from, const std::string& to,
-               const VisitObserver& observe) {
+               const VisitObserver& observe, const EdgeFilter& allow) {
     if (!graph.contains(from) || !graph.contains(to))
         return false;
 
@@ -21,7 +21,10 @@ bool reachable(const Network& graph, const std::string& from, const std::string&
         if (here == to)
             return true;
         for (const auto& id : graph.outgoing(here)) {
-            const auto& next = graph.flight(id).to;
+            const auto& edge = graph.flight(id);
+            if (allow && !allow(edge))
+                continue;
+            const auto& next = edge.to;
             // 在入队时标记，遇到环或平行边也只访问一次。
             const bool first = seen.insert(next).second;
             if (first)

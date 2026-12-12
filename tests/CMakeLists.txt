@@ -6,6 +6,7 @@ function(routing_test name)
 endfunction()
 
 routing_test(network)
+routing_test(geodesy)
 routing_test(planner)
 routing_test(enumeration)
 routing_test(dataset flight::datasets)
