@@ -1,0 +1,20 @@
+{
+  "name": "flight-routing",
+  "version-semver": "1.1.0",
+  "builtin-baseline": "30ef65cad98f08e7197c9a1656fbd871bcb72f2d",
+  "dependencies": [
+    {
+      "name": "cpp-httplib",
+      "default-features": false
+    },
+    {
+      "name": "curl",
+      "default-features": false,
+      "features": [
+        "ssl"
+      ]
+    },
+    "nlohmann-json",
+    "sqlite3"
+  ]
+}

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(FlightRouting VERSION 1.0.0 LANGUAGES CXX)
+project(FlightRouting VERSION 1.1.0 LANGUAGES CXX)
 
 if(PROJECT_IS_TOP_LEVEL)
   include(CTest)
@@ -52,6 +52,11 @@ if(FLIGHT_ROUTING_BUILD_CLI)
   target_link_libraries(flight_cli PRIVATE flight::datasets)
   set_target_properties(flight_cli PROPERTIES OUTPUT_NAME flight)
   routing_target(flight_cli)
+endif()
+
+option(FLIGHT_BUILD_SERVER "Build the optional HTTP service" OFF)
+if(FLIGHT_BUILD_SERVER)
+  add_subdirectory(src/service)
 endif()
 
 if(BUILD_TESTING)
