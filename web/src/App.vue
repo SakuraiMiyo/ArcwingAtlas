@@ -7,18 +7,16 @@ import {
   Search,
   Route,
   Radio,
-  MapPin,
   CheckCircle2,
   Navigation,
   Globe2,
-  Clock3,
 } from "@lucide/vue";
 import { get, duration, type Trip, type RecordRow } from "./service";
 import AirportField from "./AirportField.vue";
 import RouteMap from "./RouteMap.vue";
 import Lookup from "./Lookup.vue";
 const tab = ref(0),
-  online = ref(false),
+  online = ref<boolean | null>(null),
   from = ref("HFE"),
   to = ref("SYX"),
   via = ref("CAN"),
@@ -116,7 +114,8 @@ onMounted(async () => {
       </button>
     </nav>
     <div class="connection">
-      <i :class="{ offline: !online }"></i>{{ online ? "服务在线" : "连接中"
+      <i :class="{ offline: !online }"></i
+      >{{ online ? "服务在线" : online === false ? "服务离线" : "连接中"
       }}<b>v1.1</b>
     </div>
   </header>
@@ -237,13 +236,11 @@ onMounted(async () => {
           <div v-for="(l, i) in result.legs" class="leg">
             <b>{{ i + 1 }}</b>
             <div class="station">
-              <strong>{{ l.from.name }}</strong
-              ><small>{{ l.from.code }}</small>
+              <strong>{{ l.from.name }}</strong><small>{{ l.from.code }}</small>
             </div>
             <span class="path"><Plane />{{ l.id }}</span>
             <div class="station">
-              <strong>{{ l.to.name }}</strong
-              ><small>{{ l.to.code }}</small>
+              <strong>{{ l.to.name }}</strong><small>{{ l.to.code }}</small>
             </div>
             <small>{{ l.km.toLocaleString() }} km</small
             ><small>{{ duration(l.minutes) }}</small>
@@ -257,9 +254,7 @@ onMounted(async () => {
               两端大圆距离
               {{ result.directKm.toLocaleString() }} km。沿每段大圆每隔至多 80
               km 采样，按假设速度 720 km/h 估算至起降点或
-              {{
-                health.candidates
-              }}
+              {{ health.candidates }}
               座有定期服务的大型机场中最近一座的时间。用保守上界筛边后再规划。
             </p>
             <p v-for="l in result.legs">

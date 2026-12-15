@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { Search, MapPin } from "@lucide/vue";
+import { Search } from "@lucide/vue";
 import { get, airports, type RecordRow } from "./service";
 const props = defineProps<{
   directory: boolean;
@@ -136,8 +136,7 @@ onMounted(() => {
       <div v-for="a in rows" class="airrow">
         <b>{{ a.code }}</b>
         <div>
-          <strong>{{ a.name }}</strong
-          ><small
+          <strong>{{ a.name }}</strong><small
             >{{ a.icao }} · {{ a.city }} / {{ a.country }} ·
             {{ a.lat.toFixed(3) }}, {{ a.lon.toFixed(3) }} ·
             {{ a.outbound }} 条历史出边</small

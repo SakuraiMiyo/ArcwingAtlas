@@ -1,17 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
-import {
-  geoMercator,
-  geoPath,
-  geoGraticule,
-  geoInterpolate,
-  geoCentroid,
-} from "d3-geo";
+import { geoMercator, geoPath, geoGraticule, geoInterpolate } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import land from "world-atlas/land-50m.json";
 import { Plus, Minus, LocateFixed, Play, Pause, RotateCcw } from "@lucide/vue";
-import { duration, type Trip, type Point } from "./service";
+import { type Trip, type Point } from "./service";
 const props = defineProps<{ trip: Trip }>();
 const earth = feature(
   land as unknown as Topology,
@@ -30,11 +24,24 @@ const nodes = computed(() => [
   ...legs.value.map((l) => l.to),
 ]);
 const tracks = computed(() => legs.value.flatMap((l) => l.track));
+const worst = computed(() =>
+  legs.value.reduce((l, r) => (l.bound > r.bound ? l : r)),
+);
+const marker = computed(() => world.value.projection(worst.value.critical)!);
 const world = computed(() => {
-  const line = { type: "LineString" as const, coordinates: tracks.value };
-  const center = geoCentroid(line);
+  // Put the map seam in the largest unused longitude gap, including Pacific routes.
+  const lons = tracks.value.map((p) => p[0]).sort((a, b) => a - b);
+  let gap = -1,
+    center = 0;
+  lons.forEach((x, i) => {
+    const delta = (lons[i + 1] ?? lons[0] + 360) - x;
+    if (delta > gap) {
+      gap = delta;
+      center = x + gap / 2 - 180;
+    }
+  });
   const projection = geoMercator()
-    .rotate([-center[0], -center[1]])
+    .rotate([-center, 0])
     .translate([0, 0])
     .scale(1);
   const pts = tracks.value.map((p) => projection(p)!);
@@ -218,6 +225,13 @@ function play() {
           stroke-linecap="round"
         />
       </g>
+      <g v-if="trip.etops" :transform="'translate(' + marker + ')'">
+        <circle r="8" stroke="#ffe59b" stroke-width="1.5" fill="#0c2536" />
+        <path d="M0 -4 L4 0 L0 4 L-4 0Z" fill="#ffcf75" />
+        <title>
+          限制最紧航段 {{ worst.id }} · 最近候选 {{ worst.nearest.code }}
+        </title>
+      </g>
       <g
         v-for="(n, i) in nodes"
         :key="i"
@@ -233,9 +247,9 @@ function play() {
         <g
           :transform="
             'translate(' +
-            (world.points[i][0] > w - 96 ? -66 : 15) +
+            (world.points[i][0] > w - 96 ? -46 : -9) +
             ',' +
-            (i % 2 ? -30 : 10) +
+            (i % 2 ? -26 : 36) +
             ')'
           "
         >
@@ -278,6 +292,9 @@ function play() {
     <div class="legend">
       <i></i> 大圆航迹 <b>·</b>
       {{ trip.network === "hefei" ? "合肥演示" : "历史航线" }}
+      <span v-if="trip.etops" style="color: #ffda89"
+        >◆ 备降上界 {{ worst.bound }} 分</span
+      >
     </div>
     <div class="tools">
       <button title="放大" @click="zoom = Math.min(zoom * 1.35, 5)">

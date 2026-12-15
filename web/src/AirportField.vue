@@ -10,6 +10,8 @@ const results = ref<RecordRow[]>([]),
 let seq = 0;
 async function find(s: string) {
   const stamp = ++seq;
+  results.value = [];
+  name.value = "";
   try {
     const rows = s.trim() ? await airports(s.trim()) : [];
     if (stamp !== seq) return;
@@ -41,9 +43,9 @@ function choose(c: string) {
 function close() {
   if (open.value)
     choose(
-      results.value.find((a) => a.code === text.value.toUpperCase())?.code ||
-        results.value[0]?.code ||
-        text.value.trim().toUpperCase(),
+      /^[A-Za-z]{3}$/.test(text.value.trim())
+        ? text.value.trim().toUpperCase()
+        : results.value[0]?.code || text.value.trim().toUpperCase(),
     );
 }
 </script>
@@ -76,8 +78,7 @@ function close() {
         @mousedown.prevent
         @click="choose(a.code)"
       >
-        <b>{{ a.code }}</b
-        >{{ a.name }}
+        <b>{{ a.code }}</b>{{ a.name }}
       </button>
     </div>
   </div>
