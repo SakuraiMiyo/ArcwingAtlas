@@ -1,6 +1,17 @@
 # FlightRouting · 飞机航线规划系统
 
-本项目可以独立编译。C++20 标准库实现图和算法，CMake 负责构建，CTest 执行五组测试。示例航班均为虚构数据。只计算空中分钟数，暂不包含班期、地面衔接、天气和实时状态。
+## 1.1 · 合肥新桥与全球航线
+
+核心 CLI 使用 C++20 标准库、CMake 和六组 CTest，默认无需数据库或网络。可选 Web 版增加 SQLite、C++ HTTP 服务和 Vue 3 地图。`v1.0.0` 标签保留纯课设工程。内置 HF 航班为模拟，全球连接是历史资料，实时观测单独查询。飞行时间不含候机。
+
+- [答辩演示、源码和数据库讲解](docs/演示与架构.md) · [合肥演示输入](examples/hefei.txt) · [NAS 部署](NAS.md)
+- **命令行**　按下文编译，运行 `.\build\windows\Debug\flight.exe --hefei`，输入 `plan HFE SYX 1 time`。不带参数继续使用 PEK 教学图。
+- **Windows 包**　完整解压后运行 `Hefei-CLI.cmd`、`Run-Demo.cmd` 或 `Start-Web.cmd`。打开 [本机网站](http://127.0.0.1:8820/)，保留终端。关闭网站进程用 Ctrl+C。需要 x64 Windows 和 MSVC 运行库。
+- **从源码构建网站**　使用 VS 2022 C++ x64、CMake、已引导的 vcpkg、Node 24、Python 3.10+。在仓库根目录执行 `.\tools\build-windows.ps1 -VcpkgRoot 'D:\Evn\Cpp\vcpkg'`，按本机安装位置替换路径。首次构建需网络，输出 `out/Windows`。`src/service/vcpkg.json` 只为服务配置依赖。
+- **自动验收**　启动网站后执行 `python tests/http_checks.py`。浏览器验收脚本另需安装 Playwright 和 Edge。
+- **更新 NAS 包**　执行 `npm --prefix web ci`、`npm --prefix web run build`、`python tools/nas-package.py`。首次容器构建需要网络。运行时除实时接口外可离线使用。
+
+## 基础课设与手算案例
 
 [开发分工、提交树与分支合并](CONTRIBUTING.md) · [可重放的命令](examples/demo.txt) · [示例数据](data/demo.tsv)
 
