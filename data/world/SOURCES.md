@@ -13,3 +13,4 @@ https://davidmegginson.github.io/ourairports-data/airports.csv
 https://raw.githubusercontent.com/jpatokal/openflights/master/data/routes.dat
 bd373706238134f619c624c606dccc74c05c2582a977c489c81de501735f2390
 世界轮廓使用 Natural Earth 1:110m，经 world-atlas 转换，仅作航线示意。
+合肥观测回放来自 adsb.lol，https://www.adsb.lol/docs/open-data/api 。2026-12-17 00:50:52 UTC 的 60 海里区域快照，经字段整理发布于 /hefei-observation.json ，遵循 ODbL 1.0。记录的坐标与位置年龄仅代表采集时刻。
