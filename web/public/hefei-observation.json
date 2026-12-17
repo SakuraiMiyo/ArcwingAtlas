@@ -1,0 +1,218 @@
+{
+  "source": "adsb.lol",
+  "license": "ODbL 1.0",
+  "url": "https://api.adsb.lol/v2/point/31.98779/116.9769/60",
+  "recorded": true,
+  "observedAtMs": 1797468652501,
+  "items": [
+    {
+      "id": "78108d",
+      "registration": "B-8653",
+      "model": "A321",
+      "lat": 31.497291,
+      "lon": 116.950726,
+      "altitudeFt": 21700,
+      "speedKt": 365.8,
+      "ageSeconds": 9.577,
+      "number": "CES2905"
+    },
+    {
+      "id": "780dc6",
+      "registration": "B-1657",
+      "model": "A320",
+      "lat": 31.404465,
+      "lon": 116.983445,
+      "altitudeFt": 27625,
+      "speedKt": 354.5,
+      "ageSeconds": 5.401,
+      "number": "CQH8819"
+    },
+    {
+      "id": "78247d",
+      "registration": null,
+      "model": null,
+      "lat": 31.473953,
+      "lon": 117.005902,
+      "altitudeFt": 34100,
+      "speedKt": 309.2,
+      "ageSeconds": 5.017,
+      "number": "CSN8233"
+    },
+    {
+      "id": "781888",
+      "registration": "B-30DG",
+      "model": "A20N",
+      "lat": 31.219437,
+      "lon": 117.024428,
+      "altitudeFt": 24600,
+      "speedKt": 365.7,
+      "ageSeconds": 5.503,
+      "number": "CSN3664"
+    },
+    {
+      "id": "7809fd",
+      "registration": "B-6979",
+      "model": "A321",
+      "lat": 31.486165,
+      "lon": 117.041913,
+      "altitudeFt": 31075,
+      "speedKt": 388.6,
+      "ageSeconds": 5.017,
+      "number": "CSN6552"
+    },
+    {
+      "id": "780868",
+      "registration": "B-6882",
+      "model": "A320",
+      "lat": 31.519775,
+      "lon": 117.096954,
+      "altitudeFt": 30100,
+      "speedKt": 305.6,
+      "ageSeconds": 5.017,
+      "number": "CCA8559"
+    },
+    {
+      "id": "7811ea",
+      "registration": "B-8388",
+      "model": "A320",
+      "lat": 31.13558,
+      "lon": 117.137274,
+      "altitudeFt": 14150,
+      "speedKt": 317.2,
+      "ageSeconds": 5.401,
+      "number": "CBG8901"
+    },
+    {
+      "id": "78123c",
+      "registration": "B-1326",
+      "model": "B738",
+      "lat": 32.167689,
+      "lon": 117.28292,
+      "altitudeFt": 23600,
+      "speedKt": 427.3,
+      "ageSeconds": 11.923,
+      "number": "78123c"
+    },
+    {
+      "id": "780f7e",
+      "registration": "B-7630",
+      "model": "B738",
+      "lat": 31.572147,
+      "lon": 117.371558,
+      "altitudeFt": 21700,
+      "speedKt": 347.3,
+      "ageSeconds": 5.017,
+      "number": "EPA6291"
+    },
+    {
+      "id": "782242",
+      "registration": "B-32LT",
+      "model": "A21N",
+      "lat": 31.98595,
+      "lon": 117.374623,
+      "altitudeFt": 27600,
+      "speedKt": 362.0,
+      "ageSeconds": 5.503,
+      "number": "CES6805"
+    },
+    {
+      "id": "781ae8",
+      "registration": "B-321Y",
+      "model": "A320",
+      "lat": 31.67363,
+      "lon": 117.393978,
+      "altitudeFt": 23575,
+      "speedKt": 415.5,
+      "ageSeconds": 5.858,
+      "number": "UEA1903"
+    },
+    {
+      "id": "781f5a",
+      "registration": "B-32E9",
+      "model": "A21N",
+      "lat": 31.626892,
+      "lon": 117.412042,
+      "altitudeFt": 34125,
+      "speedKt": 321.7,
+      "ageSeconds": 5.017,
+      "number": "CQH8897"
+    },
+    {
+      "id": "78085e",
+      "registration": "B-6467",
+      "model": "A319",
+      "lat": 31.777405,
+      "lon": 117.419568,
+      "altitudeFt": 15150,
+      "speedKt": 444.1,
+      "ageSeconds": 5.017,
+      "number": "TBA6045"
+    },
+    {
+      "id": "78095f",
+      "registration": "B-6948",
+      "model": "A320",
+      "lat": 31.9954,
+      "lon": 117.552926,
+      "altitudeFt": 25575,
+      "speedKt": 359.1,
+      "ageSeconds": 5.858,
+      "number": "DKH2197"
+    },
+    {
+      "id": "780f9b",
+      "registration": "B-8536",
+      "model": "A320",
+      "lat": 31.685967,
+      "lon": 117.576892,
+      "altitudeFt": 30100,
+      "speedKt": 330.5,
+      "ageSeconds": 5.503,
+      "number": "DKH1227"
+    },
+    {
+      "id": "780291",
+      "registration": "B-8561",
+      "model": "A321",
+      "lat": 31.587416,
+      "lon": 117.648853,
+      "altitudeFt": 19700,
+      "speedKt": 368.3,
+      "ageSeconds": 5.859,
+      "number": "CES2805"
+    },
+    {
+      "id": "78133d",
+      "registration": "B-1232",
+      "model": "A20N",
+      "lat": 31.634811,
+      "lon": 117.700303,
+      "altitudeFt": 25600,
+      "speedKt": 355.1,
+      "ageSeconds": 5.859,
+      "number": "CDC6061"
+    },
+    {
+      "id": "780bad",
+      "registration": "B-1908",
+      "model": "B738",
+      "lat": 31.691391,
+      "lon": 117.781139,
+      "altitudeFt": 29100,
+      "speedKt": 507.7,
+      "ageSeconds": 5.858,
+      "number": "CES2402"
+    },
+    {
+      "id": "781e32",
+      "registration": "B-32AX",
+      "model": "A20N",
+      "lat": 31.850529,
+      "lon": 117.806957,
+      "altitudeFt": 27600,
+      "speedKt": 363.9,
+      "ageSeconds": 9.054,
+      "number": "CQH6409"
+    }
+  ]
+}

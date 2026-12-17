@@ -836,3 +836,10 @@ a {
     display: none;
   }
 }
+.snapshot {
+  color: var(--teal);
+  font-size: 13px;
+  margin-bottom: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -41,6 +41,19 @@ function clear() {
   searched.value = false;
   loading.value = false;
 }
+async function replay() {
+  const n = ++seq;
+  loading.value = false;
+  error.value = "";
+  info.value = null;
+  try {
+    const response = await fetch("/hefei-observation.json");
+    const snapshot = await response.json();
+    if (n === seq) info.value = snapshot;
+  } catch {
+    if (n === seq) error.value = "快照文件读取失败";
+  }
+}
 async function run() {
   const n = ++seq;
   loading.value = true;
@@ -123,6 +136,9 @@ onMounted(() => {
         <Search />{{ loading ? "查询中" : "查询" }}
       </button>
     </form>
+    <button v-if="!directory" @click="replay" class="snapshot">
+      回放合肥离线快照
+    </button>
     <p v-if="mode === 'status'">
       按起飞地日期调用 Lufthansa
       航班状态接口，需要服务器端访问令牌，覆盖范围取决于授权。
@@ -176,7 +192,9 @@ onMounted(() => {
       >
       <template v-else
         ><p>
-          adsb.lol · {{ info.cached ? "缓存" : "上游快照" }} ·
+          <strong v-if="info.recorded">合肥历史回放 · 非实时 · </strong>
+          adsb.lol ·
+          {{ info.recorded ? "离线快照" : info.cached ? "缓存" : "上游快照" }} ·
           {{ new Date(info.observedAtMs).toLocaleString() }} ·
           {{ info.items.length }} 条观测
         </p>
