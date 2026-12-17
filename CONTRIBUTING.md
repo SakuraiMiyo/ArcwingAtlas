@@ -1,12 +1,43 @@
-# 分支协作与集成
+# ArcwingAtlas · 分工与开发记录
 
-## 两人如何分工
+## 双人分工
 
-建议主开发者维护公共数据结构、可达性、最短路、命令行、构建和最终集成。协作者负责文件导入、错误诊断、示例数据和相应测试。先对齐 `network.hpp` 中的机场与航班约定，导入模块只调用公共接口。
+| 成员 | 计划职责 | 代码与验收 |
+| --- | --- | --- |
+| [SakuraiMiyo](https://github.com/SakuraiMiyo) | 主开发，维护图结构、BFS、受限最短路、CLI、服务和构建，负责集成 | [规划算法](src/core/planner.cpp) · [穷举对照](tests/enumeration.cpp) · [命令行验收](tests/cli.cmake) |
+| <img src="docs/team/zhaoxing.svg" width="56" height="56" alt="协作成员头像"><br>ZhaoXing | 协作开发，维护航班文件、示例数据与导入测试 | [数据导入](src/data/dataset.cpp) · [示例数据](data/demo.tsv) · [导入测试](tests/dataset.cpp) |
 
-这份仓库从已有 C++ 源码按模块整理而成。首次集成在同一台机器、同一 Git 身份下完成。数据分支来自本地协作副本，体现两条开发路径。实际个人贡献以各成员自己的提交与评审为准。
+双方以 [network.hpp](include/flight/routing/network.hpp) 约定机场和航班字段。举例来说，文件中出现不存在的目的机场时，导入模块应指出出错的行，图结构负责拒绝无效航段。交接时用同一份样例跑通导入和查询。
 
-## 当前提交如何串起来
+## 开发时间线
+
+项目先在本地 Flight 工程中验证，再将 C++ 源码按模块整理到 ArcwingAtlas。下表按北京时间列出有记录的节点。提交时间只说明何时保存了版本，无法推算各阶段工时。
+
+### 原型与拆分前的源码
+
+| 日期 | 本地 Flight 记录 | 进展 |
+| --- | --- | --- |
+| 2026-12-14 | `4e10ed7`、`c171f40` | 验证虚拟时钟、球面航迹和按需 ADS-B 查询。 |
+| 2026-12-14 | `eecf68f` | 在 `cpp-lab` 中完成独立的 C++ 命令行原型，验证中转上限和指定途经点。 |
+| 2026-12-16 | `ba4f8b5`、`71ef4a4` | 整理本机构建环境检查、逐步编译说明和交互演示。 |
+| 2026-12-17 | `122a83d`、`13cb1e6`、`6ec7f70` | 将规划库独立构建，接入航班文件和 CLI，再加入链式邻接表与矩阵展示。 |
+
+可核对两个仓库的规划器版本。Flight 的 `122a83d:backend/routing/src/core/planner.cpp` 与 ArcwingAtlas 的 `5c03469:src/core/planner.cpp` 具有相同的 Git 文件对象 ID `caae550af215efe8af4188709628ae2e2db02d84`。前一组提交保留在本地 Flight 仓库。
+
+### ArcwingAtlas 集成与交付
+
+2026 年 12 月 17 日，主线从初始化到翼面修正共 41 笔提交，其中 16 笔为合并。此段历史由 SakuraiMiyo 这一 Git 身份提交。上方分工表用于安排协作，个人贡献可从实际提交和评审中核对。
+
+| 阶段 | 集成内容 | 主线节点 |
+| --- | --- | --- |
+| 独立 CLI | 初始化 C++20 和 CMake，集成航线图、算法、文件导入和交互查询，修复 MSVC 编码问题 | [`9c62bed`](https://github.com/SakuraiMiyo/ArcwingAtlas/commit/9c62bed3a317ec19194b52a12fd23cee453e80f8) |
+| 合肥与全球数据 | 加入合肥新桥演示、全球机场目录、SQLite 和基于大圆航迹的备降覆盖估算 | [`b11c00f`](https://github.com/SakuraiMiyo/ArcwingAtlas/commit/b11c00ff58aae3f76f075e4b2568bd3f3b68d3fc) |
+| 浏览器查询 | 接入 C++ HTTP 服务、移动端地图，修正跨日期线投影 | [`f48e06d`](https://github.com/SakuraiMiyo/ArcwingAtlas/commit/f48e06de70953a25e01eee31ce75710c409de909) |
+| 打包与离线回放 | 支持 Windows 和 NAS 构建，提供上游超时时可手动选择的合肥快照 | [`3d9d374`](https://github.com/SakuraiMiyo/ArcwingAtlas/commit/3d9d3743333ef2ab9ee3c7ba29517813720569f2) |
+| 界面验收 | 统一答辩页和查询网站风格，增加窄屏跨洋路线检查 | [`5c3b53c`](https://github.com/SakuraiMiyo/ArcwingAtlas/commit/5c3b53c8d023d054593e811262db56efbd634b0b) |
+| 机模修正 | 仅替换 777-9 页眉图，修复襟翼与主翼分离 | [`d8302f7`](https://github.com/SakuraiMiyo/ArcwingAtlas/commit/d8302f753f7ef533684c7e86c7309d53316cea96) |
+
+## CLI 阶段的分支合并
 
 | 合入顺序 | 分支 | 工作与验收 |
 |---|---|---|

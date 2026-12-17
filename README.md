@@ -15,7 +15,7 @@
 
 ## 基础课设与手算案例
 
-[开发分工、提交树与分支合并](CONTRIBUTING.md) · [可重放的命令](examples/demo.txt) · [示例数据](data/demo.tsv)
+[双人分工、开发时间线与分支合并](CONTRIBUTING.md) · [可重放的命令](examples/demo.txt) · [示例数据](data/demo.tsv)
 
 ## 先运行一遍
 
