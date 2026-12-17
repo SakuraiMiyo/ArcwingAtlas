@@ -1,0 +1,297 @@
+.mast {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background:
+    radial-gradient(ellipse 65% 145% at 81% 105%, #56adff, transparent 75%),
+    linear-gradient(158deg, #1037bc 16%, #1855de 64%, #267cf3);
+  overflow: hidden;
+}
+.mast-inner {
+  width: var(--width);
+  max-width: var(--max);
+  margin: auto;
+}
+.topline,
+.brand,
+.connection,
+nav,
+.cover {
+  display: flex;
+  align-items: center;
+}
+.topline {
+  position: relative;
+  z-index: 1;
+  height: 70px;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff66;
+}
+.brand {
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+.brand svg {
+  width: 43px;
+}
+nav {
+  gap: 36px;
+  height: 100%;
+}
+nav button {
+  color: #d5e7ff;
+  font-size: 15px;
+  height: 100%;
+  position: relative;
+}
+nav button[aria-current],
+nav button:hover {
+  color: white;
+}
+nav button[aria-current]:after {
+  content: "";
+  position: absolute;
+  background: var(--orange);
+  bottom: -1px;
+  height: 4px;
+  left: 0;
+  right: 0;
+  transform: skew(-30deg);
+}
+.connection {
+  gap: 10px;
+  font: 600 13px var(--mono);
+}
+.connection b {
+  font: 700 15px var(--mono);
+  letter-spacing: 0.08em;
+  border-left: 1px solid #ffffff63;
+  padding-left: 16px;
+  margin-left: 6px;
+}
+.connection i {
+  background: #8affd6;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #bcfff322;
+}
+.connection i.offline {
+  background: #ffb788;
+}
+.cover {
+  height: clamp(148px, 12.6vw, 200px);
+  position: relative;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  animation: rise 0.45s ease both;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 clamp(12px, 1.05vw, 16px) var(--mono);
+  letter-spacing: 0.115em;
+}
+.eyebrow:before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 7px;
+  transform: skew(-32deg);
+  background: var(--orange);
+}
+h1 {
+  font-size: clamp(38px, 4vw, 64px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 12px 0 0;
+  letter-spacing: -0.04em;
+}
+.art {
+  position: absolute;
+  top: 50%;
+  left: 71%;
+  width: clamp(440px, 39vw, 620px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+.art img {
+  width: 100%;
+  height: auto;
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 12px 9px #07248042);
+}
+.contrail {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  overflow: visible;
+  color: #fff6;
+}
+.contrail path {
+  animation: flight 38s linear infinite;
+}
+.watermark {
+  font:
+    800 clamp(198px, 16vw, 265px)/1 Arial,
+    sans-serif;
+  letter-spacing: -0.1em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ffffff32;
+  position: absolute;
+  top: 47%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+}
+.type {
+  position: absolute;
+  bottom: 15px;
+  right: 0;
+  font: 700 12px var(--mono);
+  letter-spacing: 0.08em;
+}
+@keyframes flight {
+  to {
+    stroke-dashoffset: 760;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 1020px) {
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 36px;
+  }
+  .connection b {
+    display: none;
+  }
+  .art {
+    left: 74%;
+    width: 405px;
+  }
+  .type {
+    font-size: 10px;
+    bottom: 8px;
+  }
+  nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 800px) {
+  .topline {
+    height: 60px;
+  }
+  .connection {
+    font-size: 12px;
+  }
+  nav {
+    gap: 16px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .art {
+    left: 76%;
+    width: 53vw;
+  }
+  .cover {
+    height: 132px;
+  }
+  h1 {
+    font-size: 4.7vw;
+  }
+  .eyebrow {
+    font-size: 11px;
+    gap: 9px;
+  }
+  .eyebrow:before {
+    width: 22px;
+    height: 5px;
+  }
+  .watermark {
+    font-size: 21vw;
+  }
+}
+@media (max-width: 660px) {
+  .mast {
+    padding-bottom: 43px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .topline {
+    height: 52px;
+    position: static;
+  }
+  nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    gap: 0;
+    height: 43px;
+    justify-content: space-evenly;
+    background: #0d33a463;
+  }
+  nav button {
+    width: 31%;
+    gap: 5px;
+    font-size: 13px;
+  }
+  nav button[aria-current]:after {
+    height: 3px;
+    bottom: 0;
+    left: 12%;
+    right: 12%;
+  }
+  .cover {
+    height: clamp(106px, 25vw, 135px);
+  }
+  .art {
+    width: 61vw;
+    left: 74%;
+    top: 52%;
+  }
+  .watermark {
+    font-size: 26vw;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.045em;
+    gap: 6px;
+  }
+  .eyebrow:before {
+    width: 17px;
+  }
+  h1 {
+    max-width: 4.3em;
+    font-size: clamp(25px, 6.9vw, 32px);
+    line-height: 1.1;
+    letter-spacing: 0.015em;
+    margin-top: 7px;
+  }
+  .type {
+    font-size: 9px;
+    bottom: 5px;
+    letter-spacing: 0.02em;
+  }
+}

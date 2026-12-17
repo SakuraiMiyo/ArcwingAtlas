@@ -17,6 +17,8 @@ with sync_playwright() as w:
             expect(page.get_by_text(s,exact=False).filter(visible=True).first).to_be_visible(timeout=10000)
         text('服务在线')
         text('HF104')
+        expect(page.locator('nav [aria-current="page"]')).to_have_text('航线规划')
+        assert page.locator('.art img').evaluate('(img) => img.complete && img.naturalWidth > 0')
         page.get_by_title('播放模拟').click()
         text('飞行中')
         page.get_by_title('暂停').click()
@@ -26,6 +28,10 @@ with sync_playwright() as w:
         text('HF102')
         click('合肥 → 洛杉矶')
         text('ICNLAX')
+        if width == 390:
+            page.set_viewport_size({'width':320,'height':800})
+            assert page.evaluate('document.body.scrollWidth <= innerWidth')
+            page.set_viewport_size({'width':width,'height':900})
         if len(sys.argv)>2:
             page.screenshot(path=str(Path(sys.argv[2])/f'ocean{width}.png'),full_page=True)
         page.locator('aside select').last.select_option('120')

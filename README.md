@@ -1,6 +1,8 @@
 # FlightRouting · 飞机航线规划系统
 
-## 1.1 · 合肥新桥与全球航线
+## 1.1.1 · 合肥新桥与全球航线
+
+网站沿用「航路 010」答辩页的视觉设计。页眉在 `web/src/Masthead.vue`，飞机图 `web/public/airroute-779.webp` 由答辩工程里的 777-9 模型预先渲染。页面、页眉和地图样式分别在 `style.css`、`masthead.css`、`chart.css`，浏览器无需下载三维模型。
 
 核心 CLI 使用 C++20 标准库、CMake 和六组 CTest，默认无需数据库或网络。可选 Web 版增加 SQLite、C++ HTTP 服务和 Vue 3 地图。`v1.0.0` 标签保留纯课设工程。内置 HF 航班为模拟，全球连接是历史资料，实时观测单独查询。飞行时间不含候机。
 

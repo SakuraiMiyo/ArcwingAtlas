@@ -5,12 +5,10 @@ import {
   ArrowDownUp,
   ArrowRight,
   Search,
-  Route,
-  Radio,
   CheckCircle2,
-  Navigation,
   Globe2,
 } from "@lucide/vue";
+import Masthead from "./Masthead.vue";
 import { get, duration, type Trip, type RecordRow } from "./service";
 import AirportField from "./AirportField.vue";
 import RouteMap from "./RouteMap.vue";
@@ -99,31 +97,14 @@ onMounted(async () => {
 });
 </script>
 <template>
-  <header>
-    <div class="brand">
-      <span><Navigation fill="currentColor" /></span>航迹
-      <small>FLIGHT ROUTING</small>
-    </div>
-    <nav>
-      <button
-        v-for="(name, i) in ['航线规划', '机场目录', '航班查询']"
-        :class="{ active: tab === i }"
-        @click="tab = i"
-      >
-        <component :is="[Route, Globe2, Radio][i]" />{{ name }}
-      </button>
-    </nav>
-    <div class="connection">
-      <i :class="{ offline: !online }"></i
-      >{{ online ? "服务在线" : online === false ? "服务离线" : "连接中"
-      }}<b>v1.1</b>
-    </div>
-  </header>
+  <Masthead v-model="tab" :online="online" />
   <main>
     <section class="workspace" v-show="tab === 0">
       <aside class="panel">
-        <div class="eyebrow">ROUTE PLANNER</div>
-        <h1>规划航线</h1>
+        <div class="form-title">
+          <h2>航线设置</h2>
+          <small>ROUTE PLANNER</small>
+        </div>
         <div class="toggle">
           <button :class="{ active: network === 'hefei' }" @click="preset(0)">
             合肥演示</button
@@ -210,10 +191,12 @@ onMounted(async () => {
                 · {{ result.stops ? result.stops + " 次中转" : "直飞" }}</small
               >
               <h2>
-                {{ result.legs[0].from.code }} <ArrowRight />
+                {{ result.legs[0].from.code }}
+                <span class="airlink"><Plane fill="currentColor" /></span>
                 {{ result.legs.at(-1)?.to.code }}
               </h2>
             </div>
+            <div class="barcode" aria-hidden="true"></div>
             <div class="stats">
               <div>
                 <small>总航程</small
@@ -282,11 +265,15 @@ onMounted(async () => {
       @pick="use"
     />
     <footer>
+      <div class="ticks" aria-hidden="true">
+        <i v-for="n in 10" :key="n" :class="{ now: n === tab + 1 }" />
+      </div>
       机场目录 {{ health.airports.toLocaleString() }} · 历史航线
       {{ health.world.toLocaleString() }}　<span
         >飞行时间不含候机，仅供教学演示。</span
       ><a href="/data/SOURCES.md" target="_blank">数据来源</a
-      ><a href="/data/flight.sqlite" download>下载 SQLite</a>
+      ><a href="/data/flight.sqlite" download>下载 SQLite</a
+      ><b>0{{ tab + 1 }} / 03</b>
     </footer>
   </main>
 </template>
