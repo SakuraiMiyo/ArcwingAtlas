@@ -88,10 +88,10 @@ onMounted(() => {
 </script>
 <template>
   <section class="panel library">
-    <div class="eyebrow">
-      {{ directory ? "AIRPORT DIRECTORY" : "FLIGHT LOOKUP" }}
+    <div class="form-title">
+      <h2>{{ directory ? "检索机场" : "查询动态" }}</h2>
+      <small>{{ directory ? "IATA  /  ICAO" : "ADS-B  /  SIMULATION" }}</small>
     </div>
-    <h1>{{ directory ? "全球机场目录" : "航班查询" }}</h1>
     <p v-if="directory">
       按三字码、四字码、城市或机场名检索。目录收录
       {{ health.airports }} 座机场，其中

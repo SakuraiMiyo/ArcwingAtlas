@@ -186,27 +186,27 @@ function play() {
     >
       <defs>
         <linearGradient id="terrain" x1="0" x2="1" y1="0" y2="1">
-          <stop stop-color="#254a5d" />
-          <stop offset="1" stop-color="#173346" />
+          <stop stop-color="#1b447d" />
+          <stop offset="1" stop-color="#122f5e" />
         </linearGradient>
       </defs>
       <path
         :d="world.land || ''"
         fill="url(#terrain)"
-        stroke="#427184"
+        stroke="#4373a9"
         stroke-width="1.15"
       />
       <path
         :d="world.grid || ''"
         fill="none"
-        stroke="#98c7d9"
+        stroke="#badfff"
         stroke-opacity=".13"
         stroke-dasharray="2 4"
       />
       <g
         v-for="c in world.cities"
         :transform="'translate(' + c.p + ')'"
-        fill="#98b4c0"
+        fill="#acc8ec"
       >
         <circle r="2" />
         <text x="7" y="4" font-size="11">{{ c.name }}</text>
@@ -214,20 +214,22 @@ function play() {
       <g v-for="(line, i) in world.lines" :key="i" fill="none">
         <path
           :d="line"
-          stroke="#5cffe5"
+          stroke="#57b7ff"
           stroke-opacity=".13"
           stroke-width="10"
         />
         <path
           :d="line"
-          stroke="#57ebd3"
+          class="course-line"
+          pathLength="1"
+          stroke="#7edaff"
           stroke-width="3"
           stroke-linecap="round"
         />
       </g>
       <g v-if="trip.etops" :transform="'translate(' + marker + ')'">
         <circle r="8" stroke="#ffe59b" stroke-width="1.5" fill="#0c2536" />
-        <path d="M0 -4 L4 0 L0 4 L-4 0Z" fill="#ffcf75" />
+        <path d="M0 -4 L4 0 L0 4 L-4 0Z" fill="#ff865e" />
         <title>
           限制最紧航段 {{ worst.id }} · 最近候选 {{ worst.nearest.code }}
         </title>
@@ -237,11 +239,11 @@ function play() {
         :key="i"
         :transform="'translate(' + world.points[i] + ')'"
       >
-        <circle r="13" fill="#37ddd1" opacity=".19" />
+        <circle r="13" fill="#82c9ff" opacity=".19" />
         <circle
           r="6"
-          fill="#0a2435"
-          :stroke="i && i < nodes.length - 1 ? '#ffcd78' : '#88f7e9'"
+          fill="#174ada"
+          :stroke="i && i < nodes.length - 1 ? '#ff7949' : '#fff'"
           stroke-width="3"
         />
         <g
@@ -258,8 +260,8 @@ function play() {
             y="-16"
             width="56"
             height="26"
-            rx="6"
-            fill="#071c29"
+            rx="3"
+            fill="#164bd9"
             opacity=".91"
           />
           <text
@@ -284,7 +286,7 @@ function play() {
         <path
           d="M0 -17 Q3 -17 3 -5 L15 3 L15 6 L3 3 L2 12 L7 15 L7 17 L0 15 L-7 17 L-7 15 L-2 12 L-3 3 L-15 6 L-15 3 L-3 -5 Q-3 -17 0 -17"
           fill="#fff"
-          stroke="#0a3245"
+          stroke="#081f4a"
           stroke-width="1.2"
         />
       </g>
@@ -327,6 +329,7 @@ function play() {
     <input
       aria-label="模拟进度"
       type="range"
+      :style="{ '--progress': (elapsed / trip.minutes) * 100 + '%' }"
       min="0"
       step=".01"
       :max="trip.minutes"
